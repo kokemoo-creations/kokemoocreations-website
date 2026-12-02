@@ -11,13 +11,40 @@
   items:
     - name: Shooting & editing
       detail: Events, portraits, products, and cosplay. 2-hour minimum, travel extra.
-      price: $35 / hr
+      price: $100 / hr
     - name: Videography add-on
       detail: Add motion coverage to a photo shoot
-      price: + $50
-    - name: Image licensing
+      price: + $250 (includes basic editing)
+    - name: Image licensing (personal)
       detail: Personal and social use, per photo
-      price: $10+ / photo
+      price: $10+
+    - name: Image licensing (commercial)
+      detail: Commercial use, per photo
+      price: Quoted
+
+- id: illustration
+  group: Illustration & design
+  icon: pen
+  note: Original illustration and design. Advanced-intermediate level; final price depends on complexity, detail, and usage rights.
+  items:
+    - name: Illustration & graphic design
+      detail: Custom art, characters, branding, and layout work
+      price: $40 / hr
+    - name: Simple illustration
+      detail: Line art, flat colour, icons, and emotes
+      price: $50+
+    - name: Full illustration
+      detail: Shaded, textured, or fully rendered pieces
+      price: $150+
+    - name: Character reference sheet
+      detail: Full-body turnaround, expressions, and palette
+      price: $200+
+    - name: Merch & sticker design
+      detail: Art drawn to print- and cut-ready spec
+      price: $40+ (per design)
+    - name: Commercial licensing
+      detail: For products, branding, or resale. Personal and social use included.
+      price: Quoted
 
 - id: cosplay-wigs
   group: Cosplay wigs
@@ -27,19 +54,19 @@
     - label: Short wigs
       items:
         - name: Crimping
-          price: $20+
-        - name: Styling & cutting
           price: $40+
+        - name: Styling & cutting
+          price: $60+
     - label: Long wigs
       items:
         - name: Crimping
-          price: $60+
+          price: $80+
         - name: Styling & cutting
-          price: $40+
+          price: $150+
   items:
     - name: Dyeing
-      detail: Plus materials
-      price: $40+
+      detail: Plus materials, per color, depending on length
+      price: $40+ 
 
 - id: armor-props
   group: Armor & props
@@ -47,49 +74,49 @@
   note: Final price depends on complexity, design time, build time, and materials.
   items:
     - name: Small
-      detail: Buttons, bracers, belts, hair accessories
-      price: $40+
+      detail: Buttons, bracers, belts, hair accessories, etc.
+      price: $60+ (per item)
     - name: Medium
-      detail: Pauldrons, knives, boots
-      price: $120+
+      detail: Pauldrons, knives, boots, etc.
+      price: $200+ (per item)
     - name: Large
-      detail: Heads, medium weapons
-      price: $400+
+      detail: Heads, medium weapons, etc.
+      price: $800+ (per item)
     - name: Extra large
-      detail: Large weapons, full armor
-      price: $600+
+      detail: Large weapons, full armor. Requires a full quote/consultation.
+      price: $4000+ 
 
 - id: sewing
   group: Sewing
   icon: scissors
-  note: Quoted per project after we talk through the design, materials, and timeline.
+  note: Quoted per project after we talk through the design, materials, and timeline. Labour is billed at $35 / hr plus materials.
   items:
     - name: Custom sewing
       detail: Design, pattern, and construction
       price: Quoted
 
 - id: merch
-  group: Stickers
+  group: Sticker printing
   icon: tag
-  note: Priced per 8.5"x11" sheet, with a $15 setup fee per batch. Laminate is an add-on. Maximum of 10 sheets per batch.
+  note: Priced per cut 8.5"x11" sheet, with a $20 setup fee per batch. Laminate is an add-on. Maximum of 10 sheets per batch. Custom design is extra — see Illustration.
   items:
     - name: White vinyl
-      price: $1.00 / sheet
+      price: $4 / sheet
     - name: Glossy laminate
       detail: Add-on
-      price: + $0.50 / sheet
+      price: + $1 / sheet
     - name: Holographic
-      price: $1.20 / sheet
+      price: $5 / sheet
     - name: Holographic laminate
       detail: Add-on
-      price: + $0.70 / sheet
+      price: + $2 / sheet
 
 - id: patches
   group: Patches
   icon: tag
-  note: For larger runs (+10), I recommend having the design stitched at an established embroidery shop.
+  note: For larger runs (+10), I recommend having the design stitched at an established embroidery shop as I only do small runs. Final price depends on size, stitch count, and materials.
   items:
     - name: Digitizing
-      price: $35 / hr
+      price: $40 / hr
     - name: Stitching
-      price: $25 / hr
+      price: $35 / hr

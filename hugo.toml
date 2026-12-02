@@ -28,7 +28,7 @@ theme = "contour"
   # taglines cross-fade in every taglineInterval ms, taglineLead sits below.
   taglineIntro = "I'm Koki, a queer, multidisciplinary creative."
   taglines = [
-    "I make photos, art, and costumes.",
+    "I make photos, art, costumes, and merch.",
     "Event photos, portraits, product shots.",
     "Cosplay builds, wigs, props.",
     "Illustrations, prints, stickers, badges.",

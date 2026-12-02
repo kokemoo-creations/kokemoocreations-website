@@ -2,12 +2,12 @@
 title: "Services"
 date: 2026-10-15
 aliases: ["/rates/"]
-tagline: "Photography, cosplay, and merch, with base rates you can plan around."
+tagline: "My base rates for photography, illustration, cosplay, and merch."
 ---
 
-Every project is different, so treat these as starting points rather than final quotes. If the numbers don't fit your budget, or you have an idea that covers a few different categories, [tell me about it](#get-a-quote) and we'll work something out.
+These as starting points, and not final quotes. If the numbers don't fit your budget, or you have an idea that covers a few different categories, [tell me about it](#get-a-quote), or [book a consultation](https://book.squareup.com/appointments/cvk8wnb61nzm3b/location/L91QXQYKRDRV2/services/JFU3V72DQ6IQW6C5JXFUIKTV) and we can try to figure something out. I'm always looking to collaborate with other creatives, so if you have a project you think I can help you with, just reach out!
 
-**Good for:** [photography](#photography) · [cosplay commissions](#cosplay-wigs) · [merch & stickers](#merch)
+Every sticker, print, and patch starts as my own drawing. I also take illustration and design commissions, and can take your vision from design to final product.
 
 ## Base rates
 
