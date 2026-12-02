@@ -1,0 +1,38 @@
+{{ define "main" }}
+<main class="content" id="main">
+  <div class="post">
+    <header>
+      <div class="post-meta">
+        <span class="kicker">Events/</span>
+        {{ if not .Date.IsZero }}<span>{{ .Date.Format (site.Params.dateFormat | default "2006-01-02") }}</span>{{ end }}
+      </div>
+      <h1 class="post-title">{{ .Title }}</h1>
+      {{ with .Params.tagline }}<p class="lead">{{ . }}</p>{{ end }}
+    </header>
+
+    <div class="post-body">
+      {{ with .Content }}{{ . }}{{ end }}
+
+      {{- /* Upcoming events from data/events.yml. Each card links out to the
+             event's own page; the image is hotlinked from their site. */ -}}
+      {{- $events := hugo.Data.events -}}
+      {{- if $events }}
+      <div class="events-grid">
+        {{- range $events }}
+        <a class="event-card" href="{{ .link }}"{{ if strings.HasPrefix .link "http" }} target="_blank" rel="noopener"{{ end }}>
+          {{- with .image }}<img class="event-image" src="{{ . }}" alt="" loading="lazy" decoding="async">{{ end }}
+          <div class="event-body">
+            {{- with .date }}<time class="event-date" datetime="{{ . }}">{{ (time .).Format "January 2, 2006" }}</time>{{ end }}
+            <h3 class="event-name">{{ .title }}</h3>
+            {{- with .location }}<p class="event-location">{{ . }}</p>{{ end }}
+          </div>
+        </a>
+        {{- end }}
+      </div>
+      {{- else }}
+      <p class="event-empty">Nothing booked right now. When dates are set, they go here first.</p>
+      {{- end }}
+    </div>
+  </div>
+</main>
+{{ end }}

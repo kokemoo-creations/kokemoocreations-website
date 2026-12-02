@@ -1,0 +1,28 @@
+{{- /* Bento collage of real portfolio images, pulled from content bundles.
+       Data: data/highlights.yml (keys: page, match, label, title, href).
+       `title` is used for alt text only; no caption is rendered. */ -}}
+<section class="highlights" aria-labelledby="highlights-title">
+  <div class="section-head">
+    <h2 id="highlights-title">Highlights</h2>
+    <p class="section-lead">A quick glimpse across photography, stickers, prints, and patches. Every piece links through to its gallery.</p>
+  </div>
+  <div class="bento" role="list">
+    {{- range hugo.Data.highlights }}
+      {{- $p := site.GetPage .page }}
+      {{- if $p }}
+        {{- $res := false }}
+        {{- if .match }}{{ $res = $p.Resources.GetMatch .match }}{{ else }}{{ $res = index ($p.Resources.ByType "image") 0 }}{{ end }}
+        {{- if $res }}
+          {{- $label := .label | default $p.Title }}
+          {{- $alt := $res.Params.alt | default .title | default $label }}
+          {{- $href := .href | default $p.RelPermalink }}
+          {{- $img := (partial "image-derivatives.html" $res).thumb }}
+          <a class="highlight" role="listitem" href="{{ $href }}">
+            <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+            <span class="tape">{{ $label }}</span>
+          </a>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  </div>
+</section>

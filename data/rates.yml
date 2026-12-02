@@ -1,0 +1,95 @@
+# Base rates rendered on /services/ by layouts/shortcodes/pricing.html.
+# `icon` matches a key in layouts/partials/service-icon.html.
+# `id` becomes the card's anchor so other pages can deep-link to it.
+# A card may use `items`, `sections` (label + items), or both.
+
+- id: photography
+  group: Photography
+  icon: camera
+  featured: true
+  note: Shooting and editing. Licensing is quoted per image.
+  items:
+    - name: Shooting & editing
+      detail: Events, portraits, products, and cosplay. 2-hour minimum, travel extra.
+      price: $35 / hr
+    - name: Videography add-on
+      detail: Add motion coverage to a photo shoot
+      price: + $50
+    - name: Image licensing
+      detail: Personal and social use, per photo
+      price: $10+ / photo
+
+- id: cosplay-wigs
+  group: Cosplay wigs
+  icon: scissors
+  note: Final price depends on complexity, styling time, and how permanent the style should be.
+  sections:
+    - label: Short wigs
+      items:
+        - name: Crimping
+          price: $20+
+        - name: Styling & cutting
+          price: $40+
+    - label: Long wigs
+      items:
+        - name: Crimping
+          price: $60+
+        - name: Styling & cutting
+          price: $40+
+  items:
+    - name: Dyeing
+      detail: Plus materials
+      price: $40+
+
+- id: armor-props
+  group: Armor & props
+  icon: box
+  note: Final price depends on complexity, design time, build time, and materials.
+  items:
+    - name: Small
+      detail: Buttons, bracers, belts, hair accessories
+      price: $40+
+    - name: Medium
+      detail: Pauldrons, knives, boots
+      price: $120+
+    - name: Large
+      detail: Heads, medium weapons
+      price: $400+
+    - name: Extra large
+      detail: Large weapons, full armor
+      price: $600+
+
+- id: sewing
+  group: Sewing
+  icon: scissors
+  note: Quoted per project after we talk through the design, materials, and timeline.
+  items:
+    - name: Custom sewing
+      detail: Design, pattern, and construction
+      price: Quoted
+
+- id: merch
+  group: Stickers
+  icon: tag
+  note: Priced per 8.5"x11" sheet, with a $15 setup fee per batch. Laminate is an add-on. Maximum of 10 sheets per batch.
+  items:
+    - name: White vinyl
+      price: $1.00 / sheet
+    - name: Glossy laminate
+      detail: Add-on
+      price: + $0.50 / sheet
+    - name: Holographic
+      price: $1.20 / sheet
+    - name: Holographic laminate
+      detail: Add-on
+      price: + $0.70 / sheet
+
+- id: patches
+  group: Patches
+  icon: tag
+  note: For larger runs (+10), I recommend having the design stitched at an established embroidery shop.
+  items:
+    - name: Digitizing
+      price: $35 / hr
+    - name: Stitching
+      price: $25 / hr

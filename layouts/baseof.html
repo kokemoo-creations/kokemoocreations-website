@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+{{ partial "head.html" . }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+{{- /* Brand skin: loads after the theme's bundled CSS so it can override tokens & components. */ -}}
+{{- $brand := resources.Get "css/brand.css" -}}
+{{- if hugo.IsProduction }}{{ $brand = $brand | minify | fingerprint }}{{ end -}}
+<link rel="stylesheet" href="{{ $brand.RelPermalink }}"{{ with $brand.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}>
+{{- /* Showcase layer: highlights, testimonials, photography landing components. */ -}}
+{{- $showcase := resources.Get "css/showcase.css" -}}
+{{- if hugo.IsProduction }}{{ $showcase = $showcase | minify | fingerprint }}{{ end -}}
+<link rel="stylesheet" href="{{ $showcase.RelPermalink }}"{{ with $showcase.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}>
+</head>
+<body class="{{ partial "body-class.html" . }}">
+<a class="skip-link" href="#main">Skip to content</a>
+
+{{ if .IsHome }}
+{{ block "main" . }}{{ end }}
+{{ else }}
+{{ partial "sidebar.html" . }}
+{{ partial "site-controls.html" . }}
+{{ block "main" . }}{{ end }}
+{{ partial "copyright.html" . }}
+{{ end }}
+
+{{ partial "back-to-top.html" . }}
+
+{{ partial "scripts.html" . }}
+{{- /* Showcase interactions: filterable galleries. */ -}}
+{{- $showcaseJS := resources.Get "js/showcase.js" -}}
+{{- if hugo.IsProduction }}{{ $showcaseJS = $showcaseJS | minify | fingerprint }}{{ end -}}
+<script src="{{ $showcaseJS.RelPermalink }}" defer{{ with $showcaseJS.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+{{- /* Back-to-top shortcut: mobile/band layout only. */ -}}
+{{- $backToTopJS := resources.Get "js/back-to-top.js" -}}
+{{- if hugo.IsProduction }}{{ $backToTopJS = $backToTopJS | minify | fingerprint }}{{ end -}}
+<script src="{{ $backToTopJS.RelPermalink }}" defer{{ with $backToTopJS.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+</body>
+</html>

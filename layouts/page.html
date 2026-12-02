@@ -1,0 +1,35 @@
+{{ define "main" }}
+<main class="content" id="main">
+  <article class="post">
+    <header>
+      <div class="post-meta">
+        <span class="kicker">{{ if .Section }}{{ .CurrentSection.Title }}{{ else }}{{ .Title }}{{ end }}/</span>
+        {{ if not .Date.IsZero }}<span>{{ .Date.Format (site.Params.dateFormat | default "2006-01-02") }}</span>{{ end }}
+      </div>
+      <h1 class="post-title">{{ .Title }}</h1>
+      {{ with .Params.tagline }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ $share := .Params.share }}
+      {{ if and site.Params.showShare $share }}
+      {{ partial "share.html" . }}
+      {{ end }}
+    </header>
+
+    <div class="post-body">
+      {{ .Content }}
+    </div>
+
+    {{ with .GetTerms "tags" }}
+    <nav class="post-tags">
+      {{ range . }}<a class="kicker" href="{{ .RelPermalink }}">#{{ .LinkTitle }}<span class="tag-count">{{ len .Pages }}</span></a>{{ end }}
+    </nav>
+    {{ end }}
+
+    {{ if and .Section (or .PrevInSection .NextInSection) }}
+    <nav class="post-nav">
+      {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ else }}<span></span>{{ end }}
+    </nav>
+    {{ end }}
+  </article>
+</main>
+{{ end }}

@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "deslopify-ui": {
+      "source": "paralect/saas-skills",
+      "commit": "33aea9c781ed0fb58276d6d03c1ca017dac58ec5",
+      "sourceType": "github",
+      "skillPath": "skills/deslopify-ui/SKILL.md",
+      "computedHash": "9804df6478cc143da5f5db9402743e07f90fdfa2a75392e057e47dd855f537f3"
+    }
+  }
+}

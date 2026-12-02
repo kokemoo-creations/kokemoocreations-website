@@ -1,0 +1,21 @@
+# Service areas shown on the home page. Each links to an existing page.
+- name: Photography
+  icon: camera
+  blurb: Events, concerts, product, and street. Shooting and editing that keeps the energy of the day.
+  link: /photography/
+- name: Art & Illustration
+  icon: pen
+  blurb: Character illustrations, prints, and original pieces.
+  link: /art/
+- name: Cosplay Commissions
+  icon: scissors
+  blurb: Wigs, armour, props, and sewing, fitted to your character and your body.
+  link: /services/
+- name: Merch & Stickers
+  icon: tag
+  blurb: Stickers, patches, and prints for your brand, event, or fandom.
+  link: /services/
+- name: Events & Tabling
+  icon: calendar
+  blurb: Vendor tables, cons, and markets. Come find me, or book me for yours.
+  link: /events/

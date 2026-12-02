@@ -1,0 +1,22 @@
+# What I shoot. Shown on the /photography/ landing page.
+# `icon` matches a key in layouts/partials/service-icon.html.
+- title: Events & Concerts
+  icon: camera
+  blurb: "Live music, performances, conferences, galas, and markets, covered candidly and without getting in the way. Capture the energy of the day, and the people who make it happen."
+  filter: Events
+- title: Product & Brand
+  icon: box
+  blurb: "Clean, professional images of what you make. Product and flat-lay shots, lifestyle and brand imagery, with licensing available."
+  filter: Product
+- title: Portraits & Headshots
+  icon: user
+  blurb: "Calm, affirming sessions for individuals, teams, and other creatives. On-location or studio-style, for headshots and personal branding. No experience needed, I'll direct you through poses and expressions that feel natural."
+  filter: Portraits
+- title: Cosplay & Creative
+  icon: mask
+  blurb: "Character and costume shoots that show off your hard work. Concept and collaboration shoots, cosplay portraits, and detail shots of props, armor, and makeup."
+  filter: Cosplay
+- title: Street & Documentary
+  icon: pin
+  blurb: "Unposed moments and the feel of a place, from walks, trips, and between sets. Everyday street and travel, architecture and understated details."
+  filter: Street

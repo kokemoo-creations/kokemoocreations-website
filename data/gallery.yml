@@ -1,0 +1,124 @@
+# Category tags for the filterable gallery on /photography/.
+# A photo may appear in more than one category. `filters` sets the chip order;
+# categories with no photos are never rendered, so leaving this list short is safe.
+# Add new photos here (or set `categories:` on the image resource in the bundle).
+
+photography:
+  filters:
+    - Events
+    - Portraits
+    - Cosplay
+    - Product
+    - Street
+  images:
+    - name: "401A3452 (Large).jpg"
+      cats: [Street]
+      alt: "White bicycle parked between green traffic cones on a city sidewalk"
+    - name: "401A3455 (Large).jpg"
+      cats: [Street]
+      alt: "Weathered life ring leaning against a tiled wall above a canal"
+    - name: "401A3476 (Large).jpg"
+      cats: [Street]
+      alt: "Black-and-white alleyway with a lone figure walking toward the light"
+    - name: "401A3479 (Large).jpg"
+      cats: [Product]
+      alt: "Close-up of a vintage clock nestled in vintage equipment"
+    - name: "401A3510 (Large).jpg"
+      cats: [Street]
+      alt: "Person in a white coat directing traffic on a city street in the rain"
+    - name: "401A3521 (Large).jpg"
+      cats: [Street]
+      alt: "Crowd of pedestrians walking through a busy shopping street"
+    - name: "401A4012 (Large).jpg"
+      cats: [Street]
+      alt: "Row of traditional paper lanterns hanging outside a temple"
+    - name: "401A4096 (Large).jpg"
+      cats: [Product]
+      alt: "Hands holding dango on a stick wrapped in printed paper"
+    - name: "401A4106 (Large).jpg"
+      cats: [Street]
+      alt: "Person in a long dark coat waiting at a crosswalk"
+    - name: "401A4117 (Large).jpg"
+      cats: [Street]
+      alt: "Black-and-white concrete underpass with a harsh diagonal light"
+    - name: "401A4166 (Large).jpg"
+      cats: [Street]
+      alt: "White car passing a temple at dusk"
+    - name: "401A4176 (Large).jpg"
+      cats: [Street]
+      alt: "Coffee shop storefront with a bicycle parked outside"
+    - name: "401A4177 (Large).jpg"
+      cats: [Street]
+      alt: "White car crossing a small bridge over a canal"
+    - name: "401A4627 (Large).jpg"
+      cats: [Street]
+      alt: "Empty train platform with a small shrine and vending machines"
+    - name: "401A4892.jpg"
+      cats: [Portraits]
+      alt: "Two friends in colorful outfits sitting on bright yellow steps"
+    - name: "401A5312.JPG"
+      cats: [Events]
+      alt: "Guitarist performing under warm stage lights"
+    - name: "401A5357.JPG"
+      cats: [Events]
+      alt: "Singer playing guitar into a microphone at a live show"
+    - name: "image.jpg"
+      cats: [Events]
+      alt: "Bassist performing under blue stage lights"
+    - name: "IMG_1502 (Large).jpg"
+      cats: [Portraits]
+      alt: "Portrait of a person in a suit sitting on railway tracks at golden hour"
+    - name: "IMG_1552 (Large).jpg"
+      cats: [Cosplay, Portraits]
+      alt: "Cosplayer in a suit and bunny ears posing in a park"
+    - name: "IMG_1573 (Large).jpg"
+      cats: [Cosplay, Portraits]
+      alt: "Cosplayer in a suit and bunny ears against a sunlit tree line"
+    - name: "IMG_1711 (Large).jpg"
+      cats: [Street]
+      alt: "Black-and-white view down an empty railway platform"
+    - name: "IMG_1966.jpg"
+      cats: [Product]
+      alt: "Sticker display at a market stall"
+    - name: "IMG_2055.jpg"
+      cats: [Events]
+      alt: "Musicians playing guitar and bass at an indoor event"
+    - name: "IMG_2105.jpg"
+      cats: [Events]
+      alt: "Double bass player in costume performing on stage"
+    - name: "IMG_2365 (Large).jpg"
+      cats: [Street]
+      alt: "Empty underground concourse lit by rows of ceiling lights"
+    - name: "IMG_2822 (Large).jpg"
+      cats: [Portraits]
+      alt: "Portrait of a smiling person holding a woven bag"
+    - name: "IMG_3023 (Large).jpg"
+      cats: [Street]
+      alt: "Black-and-white street scene with motion-blurred passersby"
+    - name: "IMG_3174-2 (Large).jpg"
+      cats: [Portraits]
+      alt: "Person in a red kimono waiting on a train platform"
+    - name: "IMG_3414 (Large).jpg"
+      cats: [Street]
+      alt: "Reflective sculpture in a courtyard surrounded by glass pillars"
+    - name: "IMG_5548.jpg"
+      cats: [Events]
+      alt: "Person posing at a convention table with a laptop"
+    - name: "IMG_7995.jpg"
+      cats: [Events]
+      alt: "Group scene in a classroom setting"
+    - name: "IMG_8245-2 (Large).jpg"
+      cats: [Events]
+      alt: "Stage performance with a puppet-like figure in blue light"
+    - name: "IMG_8253-2 (Large).jpg"
+      cats: [Events]
+      alt: "Performer in a gingham dress on a dark stage with a worried expression"
+    - name: "401A0012_1.jpg"
+      cats: [Product]
+      alt: "Close-up of a beige ita backpack with gold zippers, buckles, and a front pocket"
+    - name: "401A9974_1.jpg"
+      cats: [Product]
+      alt: "Black ita backpack with a gothic window panel and a tablet tucked inside"
+    - name: "401A9986_1.jpg"
+      cats: [Product]
+      alt: "White ita backpack with gold hardware and a gothic arch window"

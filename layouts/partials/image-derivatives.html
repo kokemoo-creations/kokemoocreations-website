@@ -1,0 +1,32 @@
+{{- /* Build-time derivatives for an image resource.
+
+   Returns dict:
+     thumb: max 900px on the long edge, re-encoded for the grid tile
+     full:  max 2000px (1600px for PNG/WebP, as WebP so transparency survives)
+
+   Every image is re-encoded, never passed through untouched. Combined with
+   `build.publishResources: false` on the bundles, this keeps 7-10 MB camera
+   originals out of public/ while .Resources still exposes them to templates.
+
+   Usage:
+     {{ $der := partial "image-derivatives.html" $img }}
+     {{ $der.thumb.RelPermalink }} / {{ $der.full.RelPermalink }}
+*/ -}}
+{{- $img := . -}}
+{{- $isAlpha := or (eq $img.MediaType.SubType "png") (eq $img.MediaType.SubType "webp") -}}
+
+{{- $thumb := $img -}}
+{{- if $isAlpha -}}
+  {{- $thumb = $img.Fit "900x900 webp q80" -}}
+{{- else -}}
+  {{- $thumb = $img.Fit "900x900 q80" -}}
+{{- end -}}
+
+{{- $full := $img -}}
+{{- if $isAlpha -}}
+  {{- $full = $img.Fit "1600x1600 webp q82" -}}
+{{- else -}}
+  {{- $full = $img.Fit "2000x2000 q82" -}}
+{{- end -}}
+
+{{- return (dict "thumb" $thumb "full" $full) -}}

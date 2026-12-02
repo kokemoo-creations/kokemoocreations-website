@@ -1,0 +1,16 @@
+{{- /* Usage: {{< filter-gallery data="photography" ratio="4 / 5" noun="photos" >}}
+   Optional `filters="Events,Portraits"` overrides category order. */ -}}
+{{- $filters := slice -}}
+{{- with .Get "filters" -}}
+  {{- range split . "," -}}
+    {{- $f := trim . " " -}}
+    {{- if $f }}{{ $filters = $filters | append $f }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "filter-gallery.html" (dict
+  "page" .Page
+  "data" (.Get "data")
+  "filters" (cond (gt (len $filters) 0) $filters nil)
+  "ratio" (.Get "ratio")
+  "noun" (.Get "noun")
+) -}}

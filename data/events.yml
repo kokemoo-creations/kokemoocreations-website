@@ -1,0 +1,22 @@
+# Upcoming events — the source for the /events/ page.
+#
+# One entry per event. `date` is the event start date (YYYY-MM-DD); `link` is
+# the event's own page or ticketing site; `image` is a URL to a promotional
+# image hosted on the event's website (the browser pulls it from there, so you
+# don't have to download or upload anything). `location` is optional but useful
+# when the event name doesn't make the city obvious.
+#
+# Example — uncomment and fill in when a date is set:
+#
+# - title: Example Con
+#   date: 2026-12-05
+#   link: https://examplecon.com
+#   image: https://examplecon.com/assets/banner.jpg
+#   location: Example City, US
+#
+# Leave the list empty while nothing is booked.
+- title: VancouFur 2027
+  date: 2027-03-04
+  link: https://vancoufur.org/
+  image: https://vancoufur.org/wp-content/uploads/sites/3/2026/09/VF2027_misty-clearbg-768x668.png.webp
+  location: Richmond, BC, Canada

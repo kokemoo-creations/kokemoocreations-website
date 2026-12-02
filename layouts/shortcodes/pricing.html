@@ -1,0 +1,43 @@
+{{- /* Base rates from data/rates.yml. Usage: {{< pricing >}} */ -}}
+{{- $rates := hugo.Data.rates -}}
+{{- if $rates -}}
+<div class="pricing">
+  <div class="pricing-grid">
+    {{- range $card := $rates }}
+    <article class="price-card{{ if $card.featured }} is-featured{{ end }}"{{ with $card.id }} id="{{ . }}"{{ end }}>
+      <div class="price-head">
+        <span class="service-icon">{{ partial "service-icon.html" $card.icon }}</span>
+        <h3 class="price-group">{{ $card.group }}</h3>
+      </div>
+      {{- with $card.note }}
+      <p class="price-note">{{ . }}</p>
+      {{- end }}
+      {{- range $card.sections }}
+      <p class="price-sub">{{ .label }}</p>
+      <ul class="price-list">
+        {{- range .items }}
+        <li>
+          <span class="price-name">{{ .name }}{{ with .detail }}<small>{{ . }}</small>{{ end }}</span>
+          <span class="price-amount">{{ .price }}</span>
+        </li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      {{- with $card.items }}
+      <ul class="price-list">
+        {{- range . }}
+        <li>
+          <span class="price-name">{{ .name }}{{ with .detail }}<small>{{ . }}</small>{{ end }}</span>
+          <span class="price-amount">{{ .price }}</span>
+        </li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      {{- with $card.footnote }}
+      <p class="price-foot">{{ . }}</p>
+      {{- end }}
+    </article>
+    {{- end }}
+  </div>
+</div>
+{{- end -}}

@@ -1,0 +1,33 @@
+# Front-page "Highlights" collage. Each entry pulls a real image from a
+# content bundle. `page` is the bundle path, `match` is a glob against its
+# image resources. `label` shows on the little "tape" callout, `title` is used
+# for alt text only (not displayed). `href` defaults to the page itself; the
+# art tiles point at the combined /art/ gallery instead of a single set.
+# Reorder / swap images freely.
+- page: /art/prints
+  match: "yanineko*"
+  label: Prints
+  title: ""
+  href: /art/
+- page: /art/patches
+  match: "401A9896*"
+  label: Patches
+  title: ""
+  href: /art/
+- page: /art/stickers
+  match: "Pharma*"
+  label: Stickers
+  title: ""
+  href: /art/
+- page: /photography
+  match: "image*"
+  label: Event Photography
+  title: ""
+- page: /photography
+  match: "IMG_3174*"
+  label: Portrait Photography
+  title: 
+- page: /photography
+  match: "IMG_1966*"
+  label: Product Photography
+  title: ""

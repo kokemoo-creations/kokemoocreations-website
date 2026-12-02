@@ -2,17 +2,19 @@
 title: "Patches n' Badges"
 date: 2026-10-15
 draft: false
+build:
+  publishResources: false
 resources:
-  - src: "Deltarune_Stickers-1.jpg"
-    title: "A beautiful mountain"
+  - src: "Disability Badge Showcase.webp"
+    title: "Accessibility badge sheet"
     params:
-      alt: "Snow-capped mountain at sunset"
-      link: "https://example.com/mountain"
-  - src: "Deltarune_Stickers-2.jpg"
-    title: "The forest path"
+      alt: "Concept art of nine accessibility badges, including hearing impaired, visually impaired, do not touch, and no photos"
+      link: 
+  - src: "401A9896.jpg"
+    title: "Pride Patches"
     params:
-      alt: "A winding dirt path through tall pine trees"
-      # This one has no link, and the code will handle that gracefully
+      alt: "Shot of nine embroidered paw-shaped patches coloured in pride flag colors."
+      link: "https://kokemoo-creations.square.site/product/paw-patches-regular-/IAWZEOH67YKLWSMIV5W7THWN"
 ---
 
 {{< gallery >}}

@@ -1,8 +1,7 @@
 ---
-title: "my art!"
-date: 2026-10-15
+title: "Art"
+date: 2026-12-01
 draft: false
-showShare: true
+tagline: "Illustration, prints, patches, stickers and more!"
 ---
 
-{{< gallery >}}

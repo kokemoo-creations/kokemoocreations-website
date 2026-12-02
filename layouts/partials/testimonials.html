@@ -1,0 +1,35 @@
+{{- /* Testimonials section. Context is a dict with optional keys:
+       title, limit (int), tag (string). Data: data/testimonials.yml
+       No kicker and no star rating: both were decoration the copy could not
+       back up (deslopify-ui 3, 19). */ -}}
+{{- $title := .title | default "What clients say" -}}
+{{- $limit := .limit | default 0 -}}
+{{- $tag := .tag | default "" -}}
+{{- $items := hugo.Data.testimonials | default slice -}}
+{{- if $tag -}}
+  {{- $filtered := slice -}}
+  {{- range $items -}}
+    {{- if in .tags $tag }}{{ $filtered = $filtered | append . }}{{ end -}}
+  {{- end -}}
+  {{- $items = $filtered -}}
+{{- end -}}
+{{- if gt $limit 0 }}{{ $items = first $limit $items }}{{ end -}}
+{{- with $items }}
+<section class="testimonials" aria-labelledby="testimonials-title">
+  <div class="section-head">
+    <h2 id="testimonials-title">{{ $title }}</h2>
+  </div>
+  <div class="testimonial-grid">
+    {{- range . }}
+    <figure class="testimonial">
+      <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+      <blockquote><p>{{ .quote }}</p></blockquote>
+      <figcaption>
+        <span class="testimonial-avatar" aria-hidden="true">{{ substr .name 0 1 }}</span>
+        <span class="testimonial-who"><strong>{{ .name }}</strong><span>{{ .role }}</span></span>
+      </figcaption>
+    </figure>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

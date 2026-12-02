@@ -1,0 +1,88 @@
+{{ define "main" }}
+<div class="home-hero" id="main">
+  {{- /* Teal topographic field as the hero backdrop (the Contour motif, recolored). */ -}}
+  {{ partial "contour-canvas.html" (dict "id" "terrain" "class" "page-terrain" "frame" "home" "color" "--accent-rgb") }}
+  {{ partial "field-frame.html" (dict "class" "home-field" "frame" "home") }}
+  {{ partial "site-controls.html" . }}
+
+  <div class="hero">
+    <header class="hero-header">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Params.logoName | default site.Title }}<span class="brand-tld">{{ site.Params.logoTLD }}</span></a>
+    </header>
+
+    <div class="hero-body">
+      {{- /* Headline: cross-fades through site.Params.taglines (assets/js/hero-tagline.js).
+             The first line is the static heading for screen readers, no-JS and
+             reduced motion; every visible line is decoration. */ -}}
+      {{- $taglines := site.Params.taglines | default (slice (site.Params.tagline | default site.Title)) -}}
+      {{- $interval := site.Params.taglineInterval | default 1200 -}}
+      {{- /* Static lead line above the headline: same type as .hero-lead, only the
+             margins differ, so it reads as a kicker to the rotating headline. */ -}}
+      {{ with site.Params.taglineIntro }}<p class="hero-lead hero-lead--intro">{{ . }}</p>{{ end }}
+      <h1 class="hero-title">
+        <span class="sr-only">{{ index $taglines 0 }}</span>
+        <span class="hero-rotator" aria-hidden="true" data-tagline-rotator data-interval="{{ $interval }}">
+          {{- range $i, $line := $taglines }}
+          <span class="hero-line{{ if eq $i 0 }} is-active{{ end }}">{{ $line }}</span>
+          {{- end }}
+        </span>
+      </h1>
+      <p class="hero-lead">{{ site.Params.taglineLead }}</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/art/">See my work</a>
+        <a class="btn btn-ghost" href="/services/">Get a quote</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{- /* Skills marquee removed: motion with nothing to say (deslopify-ui 17). */ -}}
+
+<section class="services" aria-labelledby="services-title">
+  <div class="services-head">
+    <h2 id="services-title">Services &amp; capabilities</h2>
+  </div>
+  <div class="services-grid">
+    {{ range hugo.Data.services }}
+    <a class="service-card" href="{{ .link }}">
+      <span class="service-icon">{{ partial "service-icon.html" .icon }}</span>
+      <h3 class="service-name">{{ .name }}</h3>
+      <p class="service-blurb">{{ .blurb }}</p>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+{{ partial "highlights.html" . }}
+
+{{- /* Stats strip removed: "∞ hats worn" and "100% you-first" were not checkable claims (deslopify-ui 19). */ -}}
+
+{{- /* Testimonials hidden until real client quotes exist (deslopify-ui 19). */ -}}
+
+<section class="cta-band" aria-labelledby="home-cta-title">
+  <div class="cta-inner">
+    <div>
+      <h2 id="home-cta-title">Have a project in mind?</h2>
+      <p>Photography, cosplay, merch, or something else. Tell me what you're making!</p>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="/services/">Get a quote</a>
+      <!-- <a class="btn btn-ghost" href="/photography/">Photography</a> -->
+    </div>
+  </div>
+</section>
+
+<footer class="home-footer">
+  <div class="home-nav">
+    {{ partial "menu.html" . }}
+  </div>
+  {{ partial "copyright.html" . }}
+</footer>
+
+{{- /* Headline rotator: home only, so it never ships to the other pages. */ -}}
+{{- with resources.Get "js/hero-tagline.js" -}}
+{{- $js := . -}}
+{{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end -}}
+<script src="{{ $js.RelPermalink }}" defer{{ with $js.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+{{- end -}}
+{{ end }}

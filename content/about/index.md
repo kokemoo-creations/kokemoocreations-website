@@ -1,14 +1,20 @@
 ---
-title: "About Me"
+title: "About"
 date: 2026-10-15
-share: true
+tagline: "A multimedia artist working in photography, illustration, cosplay, and merch."
 ---
+Nyaho! I'm Koki.
 
-Nyaho! I'm Koki! 
+I'm a multimedia artist with a background in mathematics and computer science. I work in photography, illustration, cosplay, and merch, and I pick up whatever skill a project needs. I'm always learning new things and getting better at the ever-growing list of skills in my toolbelt. 
 
-I'm a multimedia artist with a background in Mathematics and Computer Science, and a special interest in bringing technology into artistic spaces (no Generative AI though). I'm a camera and gear nerd juggling way too many hobbies for my own good, and am always up for learning new skills. You'll often catch me experimenting with new techniques or pushing the boundaries of whatever medium I'm trying out at the time. 
+Accessibility is the part I care about the most. I design with disabled and marginalized people in mind from the start, and I look for work that takes barriers down instead of building new ones.
 
-I enjoy working on projects where I can bring out my silliness and make people laugh, but I also find a lot of fulfillment in working on projects bringing awareness to systemic barriers and issues facing marginalized communities. As a transgender, disabled, POC, I try my best to bring representation and opportunities to others in marginalized groups through my work, and through collaborations. 
+I love projects where I can be a little silly, make someone laugh, and help them see their character or idea the way they imagined it.
 
+I'm a neurodivergent, queer person with a multitude of intersecting marginalized identities. I want my work and collaborations to open doors for other marginalized artists, and strive to work with as many other creatives as I can. 
+
+Offline I'm a crafting material nerd with too many hobbies, always trying a new technique or medium.
+
+Want to work together? [Get a quote](/services/) or say hi.
 
 

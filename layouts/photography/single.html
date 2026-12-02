@@ -1,0 +1,62 @@
+{{ define "main" }}
+<main class="content photo-landing" id="main">
+  <header class="photo-hero">
+    <div class="post-meta">
+      <span class="kicker">Photography/</span>
+      {{ if not .Date.IsZero }}<span>{{ .Date.Format (site.Params.dateFormat | default "2006-01-02") }}</span>{{ end }}
+    </div>
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{ with .Params.tagline }}<p class="lead">{{ . }}</p>{{ end }}
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="/services/">See rates &amp; book</a>
+      <a class="btn btn-ghost" href="#portfolio">View portfolio</a>
+    </div>
+  </header>
+
+  <section class="specialties" aria-labelledby="specialties-title">
+    <div class="section-head">
+      <h2 id="specialties-title">Photography services</h2>
+      <p class="section-lead">5 ways to work together. Pick the one that fits, or mix and match.</p>
+    </div>
+    <div class="specialty-grid">
+      {{ range hugo.Data.photography }}
+      <article class="specialty-card">
+        <span class="service-icon">{{ partial "service-icon.html" .icon }}</span>
+        <h3 class="specialty-name">{{ .title }}</h3>
+        <p class="specialty-blurb">{{ .blurb }}</p>
+        {{ with .note }}<p class="specialty-note">{{ . }}</p>{{ end }}
+        <div class="specialty-actions">
+          {{ with .filter }}<a class="btn btn-ghost" href="#portfolio" data-filter-goto="{{ . }}">See examples</a>{{ end }}
+          <a class="btn btn-primary" href="https://kokemoo-creations.square.site/s/appointments">Book now</a>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="photo-gallery" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="section-head">
+      <h2 id="portfolio-title">Recent work</h2>
+      <p class="section-lead"></p>
+    </div>
+    <div class="post-body">
+      {{ .Content }}
+    </div>
+  </section>
+
+{{- /* Testimonials hidden until real client quotes exist (deslopify-ui 19). */ -}}
+
+  <section class="cta-band" aria-labelledby="photo-cta-title">
+    <div class="cta-inner">
+      <div>
+        <h2 id="photo-cta-title">Let's make something you'll want to frame.</h2>
+        <p>Tell me about your shoot and I'll send a quote.</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/services/">Get a quote</a>
+        <a class="btn btn-ghost" href="/events/">See where I'll be</a>
+      </div>
+    </div>
+  </section>
+</main>
+{{ end }}

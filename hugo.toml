@@ -1,6 +1,6 @@
 defaultContentLanguage = "en"
 locale = "en-US"
-title = "KokemooCreations.ca"
+title = "Kokemoo Creations"
 theme = "contour"
 
 [taxonomies]               # Standard taxonomies. /tags/ is generated automatically.
@@ -13,16 +13,31 @@ theme = "contour"
 [params]
   logoName = "Kokemoo"        # Bold part of the logo
   logoTLD = "Creations"              # Lighter suffix shown after the logo name
-  kicker = "Cat of Many Hats - Est. 2022"
-  description = "Site description."
-  author = "Your Name"                        # author meta and JSON-LD author
+  kicker = "Cat of Many Hats, est. 2022"
+  description = "Kokemoo Creations is Koki: a queer, disabled creative working in photography, illustration, cosplay, and merch. Prints, stickers, patches, and commissions."
+  author = "Koki"                        # author meta and JSON-LD author
   images = ["/images/og-default.png"]         # Default share-preview image (under static/)
-  axis = "Elevation / Isoline Field - N=54"   # Map-style decorative label
+  axis = "Accessibility / Adaptability"   # Map-style decorative label
   coords = "35.6812 deg N - 139.7671 deg E"   # Initial coordinates, refreshed on click
   showShare = true
   showCodeCopy = false
   showHeadingAnchors = false
   shareNetworks = ["instagram", "twitter", "bluesky", "etsy", "youtube", "copy", "native"]
+
+  # Home page hero copy. taglineIntro is the static lead line above the headline,
+  # taglines cross-fade in every taglineInterval ms, taglineLead sits below.
+  taglineIntro = "I'm Koki, a queer, multidisciplinary creative."
+  taglines = [
+    "I make photos, art, and costumes.",
+    "Event photos, portraits, product shots.",
+    "Cosplay builds, wigs, props.",
+    "Illustrations, prints, stickers, badges.",
+    #"Plushies, leather-based goods, fursuiting accessories.",
+    #"Kimono-based fashion and accessories.",
+  ]
+  taglineInterval = 2400
+  taglineLead = "Accessible design is my priority, not an afterthought."
+  keywords = ["photography", "cosplay commissions", "stickers", "patches", "prints", "illustration", "queer artist", "accessibility", "multidisciplinary creative", "event photography", "product photography"]
 
 [markup]
   [markup.highlight]
@@ -60,6 +75,6 @@ theme = "contour"
   weight = 5
 
 [[menu.main]]
-  name = "Rates"
-  pageRef = "/rates"
+  name = "Services"
+  pageRef = "/services"
   weight = 6

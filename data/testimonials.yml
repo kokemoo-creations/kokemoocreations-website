@@ -1,0 +1,15 @@
+# Client testimonials. The site does not render a testimonials section until
+# this file has real entries: no sample quotes, no invented star ratings.
+#
+# Shape of an entry (uncomment and fill in when you have real feedback):
+#
+# - quote: "One or two sentences in the client's own words."
+#   name: "Their name"
+#   role: "What they hired you for"
+#   tags: ["photography"]   # photography | cosplay | merch; filters the section
+#   featured: true          # preferred for the home-page trio
+#
+# Once there are entries, uncomment the `partial "testimonials.html"` call in
+# layouts/home.html.
+[]
+

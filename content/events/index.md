@@ -1,10 +1,10 @@
 ---
 title: "Events"
 date: 2026-10-15
-share: true
+tagline: "Markets, cons, and vendor halls I'll be at next."
 ---
 
-A list of events I'll be attending or participating in! 
+## On the calendar
 
 
 

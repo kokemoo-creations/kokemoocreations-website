@@ -1,0 +1,102 @@
+{{- /* Filterable gallery.
+   Everything is rendered up-front and visible by default; the filter chips only
+   hide tiles client-side (see assets/js/showcase.js).
+
+   Input dict:
+     page    (required) current page, used for the GLightbox include guard
+     groups  (optional) slice of dicts {page: <page>, label: "Stickers"} to merge
+     data    (optional) key under hugo.Data.gallery for filename → categories/alt
+     filters (optional) ordered slice of category labels
+     ratio   (optional) CSS aspect-ratio for tiles, default "4 / 5"
+     noun    (optional) status noun, default "images"
+*/ -}}
+{{- $page := .page -}}
+{{- $groups := .groups -}}
+{{- if not $groups }}{{ $groups = slice (dict "page" $page) }}{{ end -}}
+{{- $dataKey := .data -}}
+{{- $dataMap := dict -}}
+{{- if $dataKey }}{{ $dataMap = index hugo.Data.gallery $dataKey }}{{ end -}}
+{{- $ratio := .ratio | default "4 / 5" -}}
+{{- $noun := .noun | default "images" -}}
+{{- $explicit := .filters -}}
+{{- if not $explicit }}{{ with $dataMap }}{{ $explicit = .filters }}{{ end }}{{ end -}}
+
+{{- $entries := slice -}}
+{{- $cats := slice -}}
+{{- range $g := $groups -}}
+  {{- $label := "" -}}
+  {{- with $g.label }}{{ $label = . }}{{ end -}}
+  {{- with $g.page -}}
+    {{- range $img := .Resources.ByType "image" -}}
+      {{- $imgCats := slice -}}
+      {{- $imgAlt := "" -}}
+      {{- with $img.Params.categories }}{{ $imgCats = . }}{{ else with $img.Params.category }}{{ $imgCats = slice . }}{{ end -}}
+      {{- with $dataMap -}}
+        {{- range .images -}}
+          {{- if eq .name $img.Name -}}
+            {{- if not $imgCats }}{{ with .cats }}{{ $imgCats = . }}{{ end }}{{ end -}}
+            {{- with .alt }}{{ $imgAlt = . }}{{ end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if not $imgCats -}}
+        {{- with $label }}{{ $imgCats = slice . }}{{ end -}}
+      {{- end -}}
+      {{- $entries = $entries | append (dict "img" $img "cats" $imgCats "alt" $imgAlt) -}}
+      {{- range $imgCats }}{{ if not (in $cats .) }}{{ $cats = $cats | append . }}{{ end }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Keep explicit filter order first, then append anything else found. */ -}}
+{{- $ordered := slice -}}
+{{- with $explicit -}}
+  {{- range . }}{{ if in $cats . }}{{ $ordered = $ordered | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- range $cats }}{{ if not (in $ordered .) }}{{ $ordered = $ordered | append . }}{{ end }}{{ end -}}
+
+<div class="fg" data-fg data-noun="{{ $noun }}">
+  <div class="fg-bar" role="group" aria-label="Filter {{ $noun }} by category">
+    <button type="button" class="fg-chip is-active" data-filter="*" aria-pressed="true">All<span class="fg-count">{{ len $entries }}</span></button>
+    {{- range $ordered }}
+    {{- $cat := . -}}
+    {{- $count := 0 -}}
+    {{- range $entries }}{{ if in .cats $cat }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+    <button type="button" class="fg-chip" data-filter="{{ $cat }}" aria-pressed="false">{{ $cat }}<span class="fg-count">{{ $count }}</span></button>
+    {{- end }}
+  </div>
+  <p class="fg-status" data-fg-status aria-live="polite">Showing all {{ len $entries }} {{ $noun }}</p>
+  <div class="fg-grid" style="--fg-ratio: {{ $ratio }};" data-fg-grid>
+    {{- range $entries }}
+    {{- $img := .img -}}
+    {{- $alt := $img.Params.alt | default .alt -}}
+    {{- if not $alt -}}
+      {{- $alt = $img.Name | replaceRE `\.[^.]+$` "" | replaceRE `\s*\(Large\)` "" | replaceRE `[-_]+` " " | title -}}
+    {{- end -}}
+    {{- /* Prefer a real custom title (e.g. art product names); otherwise fall
+           back to the alt text so lightboxes never show raw filenames. */ -}}
+    {{- $title := $alt -}}
+    {{- if and $img.Title (ne $img.Title $img.Name) }}{{ $title = $img.Title }}{{ end -}}
+    {{- $der := partial "image-derivatives.html" $img -}}
+    {{- $thumb := $der.thumb -}}
+    {{- $desc := $alt -}}
+    {{- with $img.Params.link }}{{ $desc = printf "%s <br><br><a href='%s' target='_blank' rel='noopener'>Shop this piece →</a>" $alt . }}{{ end }}
+    {{- if eq $desc $title }}{{ $desc = "" }}{{ end -}}
+    <figure class="fg-item" data-cats="{{ delimit .cats "|" }}">
+      <a href="{{ $der.full.RelPermalink }}" class="glightbox" data-title="{{ $title }}" data-description="{{ $desc }}">
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ $alt }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" decoding="async">
+      </a>
+      {{- with $img.Params.link }}
+      <a class="fg-shop" href="{{ . }}" target="_blank" rel="noopener" aria-label="Shop {{ $title }} in the online store">Shop <span aria-hidden="true">↗</span></a>
+      {{- end }}
+    </figure>
+    {{- end }}
+  </div>
+</div>
+
+{{- /* Load GLightbox once per page, even if gallery.html is also present. */ -}}
+{{- if not ($page.Scratch.Get "glightboxLoaded") -}}
+  {{- $page.Scratch.Set "glightboxLoaded" true }}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js" onload="GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true })"></script>
+{{- end -}}

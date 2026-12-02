@@ -1,0 +1,548 @@
+/* =========================================================================
+   KokemooCreations — brand skin
+   A bold portfolio (Renva-inspired) + modern blog (Coderon-inspired) layer
+   over the Contour theme. Loads after the theme's bundled CSS so it can
+   override tokens and components. Accessibility-first: high contrast, clear
+   focus states, and reduced-motion support.
+   ========================================================================= */
+
+/* ---- Design tokens --------------------------------------------------- */
+:root {
+  /* The five brand colours. Everything else is derived from these. */
+  --navy: #183B4E;
+  --teal: #247F78;
+  --cream: #F4E6C3;
+  --coral: #F2695A;
+  --amber: #FFC46E;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Ink & paper — the two base colors the theme's light/dark inversion swaps. */
+  --fg-src: #F4E6C3;            /* paper (light-mode background) */
+  --bg-src: #183B4E;            /* ink   (light-mode text)      */
+  --fg-src-rgb: 244, 230, 195;
+  --bg-src-rgb: 24, 59, 78;
+  --fg-dark: #F4E6C3;           /* paper (dark-mode text)       */
+  --bg-dark: #183B4E;           /* ink   (dark-mode background) */
+  --fg-dark-rgb: 244, 230, 195;
+  --bg-dark-rgb: 24, 59, 78;
+}
+
+/* Accents are theme-aware so they keep contrast in both modes.
+   --accent       decorative and large text: icons, borders, focus rings
+   --accent-ink   small text: links, prices, labels
+   --cta-bg/fg    solid colour blocks: CTA band, tape labels, skip link
+   Each pair below is AA against its own background (see report). */
+:root,
+:root[data-theme="dark"] {
+  --accent: #FFC46E;
+  --accent-rgb: 255, 196, 110;
+  --accent-ink: #FFC46E;
+  --accent-2: #F2695A;
+  --accent-2-rgb: 242, 105, 90;
+  --btn-bg: #FFC46E;
+  --btn-text: #183B4E;
+  --btn-hover-bg: #F4E6C3;
+  --btn-hover-text: #183B4E;
+  --cta-bg: #FFC46E;
+  --cta-fg: #183B4E;
+}
+:root[data-theme="light"] {
+  --accent: #247F78;
+  --accent-rgb: 36, 127, 120;
+  --accent-ink: #186059;
+  --accent-2: #C24A3D;
+  --accent-2-rgb: 194, 74, 61;
+  --btn-bg: #183B4E;
+  --btn-text: #F4E6C3;
+  --btn-hover-bg: #186059;
+  --btn-hover-text: #F4E6C3;
+  --cta-bg: #183B4E;
+  --cta-fg: #F4E6C3;
+}
+
+/* ---- Base typography ------------------------------------------------- */
+/* landing.css locks the document (height:100% + overflow:hidden) because the
+   stock theme homepage was a single fixed screen. The redesigned home scrolls
+   for several screens, so unlock the document here. Keeping the lock and just
+   switching to overflow:auto turns <body> into a nested scroller, which broke
+   mobile URL-bar collapse, anchor jumps and full-page scrolling. */
+html, body { height: auto; min-height: 100%; overflow: visible; }
+html { overflow-x: clip; } /* the terrain canvas can poke out sideways; clip, don't scroll */
+/* Tint the scrollbar with the palette; the stock track is a bright strip that
+   clashes with the navy ground. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--fg-rgb), .35) var(--bg);
+}
+
+body {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.site-title, .menu-list a, .post-title, .brand {
+  font-family: var(--font-display);
+}
+.kicker, .axis, .coords, .post-meta, .post-list-date, .copyright,
+.hero-kicker {
+  font-family: var(--font-mono);
+}
+
+/* ---- Shape language ---------------------------------------------------
+   One radius scale for every element that paints a box, so cards, buttons,
+   chips, labels and media read as one family instead of a mix of sharp
+   rectangles. Anchored on the 8px the Contour theme already used for gallery
+   thumbnails (themes/contour/assets/css/custom.css 0.5rem), the only rounded
+   shapes on the site before this. */
+:root {
+  --radius-xs: 4px;    /* tape labels, tiny tags */
+  --radius-sm: 6px;    /* buttons, chips, toggles, skip link */
+  --radius-md: 12px;   /* cards */
+  --radius-lg: 16px;   /* image tiles: bento collage, galleries */
+}
+
+/* The theme's square chrome (light/dark toggle, language switch) joins the same
+   scale, as do its text chips (share row, post tags, prev/next), so a tag reads
+   the same as a filter chip. */
+.theme-toggle,
+.lang-switch a,
+.post-share-list a,
+.post-share-list button { border-radius: var(--radius-sm); }
+.post-tags a,
+.post-nav a { border-radius: var(--radius-sm); }
+
+/* ---- Accessibility --------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform .2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Text for assistive tech only: keeps the hero heading stable while the visible
+   copy rotates (see .hero-rotator below). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accent links with clear underlines. */
+.post-body a {
+  color: var(--accent-ink);
+  text-decoration-color: rgba(var(--accent-2-rgb), .7);
+}
+.post-body a:hover {
+  color: var(--accent-ink);
+  text-decoration-color: var(--accent-2);
+  text-decoration-thickness: 2px;
+}
+
+/* ---- Lead (page tagline) --------------------------------------------- */
+.lead {
+  margin-top: clamp(16px, 3vh, 26px);
+  max-width: 34em;
+  font-size: clamp(17px, 1.9vw, 22px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  opacity: .95;
+}
+
+/* =========================================================================
+   HOME — bold hero + services grid
+   ========================================================================= */
+.home-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--fg);
+}
+.layout-home .page-terrain { position: absolute; }
+.layout-home .home-field { position: absolute; }
+.layout-home .site-controls { position: absolute; }
+
+/* Soft ground wash between the terrain canvas and the hero copy: the contour
+   lines stay legible as a motif, but they no longer run through the headline
+   and body text (which is what made the copy look scratched on mobile). */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(70% 62% at 34% 50%,
+    rgba(var(--bg-rgb), .94) 0%,
+    rgba(var(--bg-rgb), .72) 45%,
+    rgba(var(--bg-rgb), 0) 78%);
+}
+@media (max-width: 720px) {
+  .home-hero::before {
+    background: radial-gradient(125% 58% at 50% 48%,
+      rgba(var(--bg-rgb), .94) 0%,
+      rgba(var(--bg-rgb), .72) 52%,
+      rgba(var(--bg-rgb), 0) 80%);
+  }
+}
+/* Keep the four corner + marks; drop the map labels to reduce clutter. */
+.layout-home .home-field .axis,
+.layout-home .home-field .coords { display: none; }
+
+.hero {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;   /* align the hero column with .services / .highlights below */
+  padding: var(--pad) clamp(24px, 6vw, 88px);
+}
+
+.hero-header { margin-bottom: clamp(28px, 6vh, 64px); }
+.brand {
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  text-decoration: none;
+}
+/* The "Creations" half of the wordmark is small text, so it uses the ink accent,
+   which clears AA on cream; the decorative accent drops to ~4:1 there. */
+.brand-tld { color: var(--accent-ink); }
+
+.hero-title {
+  font-size: clamp(34px, 7vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+/* Rotating hero headline (layouts/home.html + assets/js/hero-tagline.js).
+   Every line shares one grid cell, so the block is always as tall as the
+   longest line and the hero does not jump when the headline changes. The
+   first line is .is-active in the markup: with JS off, that is all you see. */
+.hero-rotator { display: grid; }
+.hero-rotator > .hero-line {
+  grid-area: 1 / 1;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(.3em);
+  /* Leaving: out quickly, so the next line lands on space the old one is vacating. */
+  transition: opacity .22s ease, transform .22s ease;
+}
+.hero-rotator > .hero-line.is-active {
+  opacity: 1;
+  transform: none;
+  /* Entering: starts while the old line is still on its way out, so the headline
+     never drops to blank; the overlap is only ever two partial opacities. */
+  transition: opacity .22s ease .06s, transform .22s ease .06s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rotator > .hero-line,
+  .hero-rotator > .hero-line.is-active { transition: none; }
+}
+.hero-lead {
+  margin-top: clamp(18px, 3vh, 28px);
+  max-width: 46ch;
+  font-size: clamp(16px, 1.9vw, 21px);
+  line-height: 1.6;
+  opacity: .85;
+}
+/* Static line above the headline: identical type to .hero-lead, restacked to sit
+   above the headline instead of below it. */
+.hero-lead--intro {
+  margin-top: 0;
+  margin-bottom: clamp(14px, 2.2vh, 22px);
+}
+.hero-cta {
+  margin-top: clamp(28px, 4vh, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn-primary { background: var(--btn-bg); color: var(--btn-text); }
+.btn-primary:hover { background: var(--btn-hover-bg); color: var(--btn-hover-text); transform: translateY(-2px); }
+.btn-ghost { border-color: var(--fg); color: var(--fg); background: transparent; }
+.btn-ghost:hover { background: var(--fg); color: var(--bg); }
+
+/* Services */
+.services {
+  padding: clamp(56px, 9vh, 120px) clamp(24px, 6vw, 88px);
+  background: var(--bg);
+  color: var(--fg);
+  border-top: 1px solid rgba(var(--fg-rgb), .14);
+}
+.services-head {
+  max-width: 1200px;
+  margin: 0 auto clamp(28px, 5vh, 48px);
+}
+.services-head h2 {
+  margin-top: 0;
+  font-size: clamp(26px, 4vw, 48px);
+  letter-spacing: -0.02em;
+}
+.services-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 0 1 360px;
+  max-width: 100%;
+  gap: 14px;
+  padding: 26px 24px;
+  border: 1px solid rgba(var(--fg-rgb), .22);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--fg);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.service-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+/* The card's one action is pinned to the bottom so buttons line up across
+   cards of different heights, and centred with the rest of the card. */
+.service-card .btn { margin-top: auto; }
+.service-icon { display: inline-flex; color: var(--accent); }
+.service-icon-svg { width: 28px; height: 28px; }
+.service-name { font-size: 20px; letter-spacing: -0.01em; }
+.service-blurb { margin: 0; font-size: 15px; line-height: 1.6; opacity: .82; }
+
+/* ---- Secondary text ---------------------------------------------------
+   Cream on navy is 9.55:1, so the pair has room to fade. It does not have
+   room for opacity below ~.72: the light theme puts ink on cream, and .6 lands
+   at 3.3:1. Anything that carries words stops at .78 (5.3:1 light, 6.3:1
+   dark); strokes and fills may go lighter. These rules cover the labels the
+   theme fades on its own. */
+.menu-list a i,
+.post-list-date,
+.tag-count,
+.axis { opacity: .78; }
+
+.home-footer {
+  padding: clamp(40px, 7vh, 72px) clamp(24px, 6vw, 88px);
+  background: var(--bg);
+  color: var(--fg);
+  border-top: 1px solid rgba(var(--fg-rgb), .18);
+}
+.home-nav { max-width: 1200px; margin: 0 auto; }
+.home-nav .menu-list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.home-nav .menu-list a {
+  flex-direction: row;
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  border: 1px solid rgba(var(--fg-rgb), .25);
+  border-radius: var(--radius-sm);
+}
+.home-nav .menu-list a i { font-size: 11px; }
+.home-nav .menu-list a:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.home-footer .copyright {
+  display: block;
+  writing-mode: horizontal-tb;
+  max-width: 1200px;
+  margin: 28px auto 0;
+  font-size: 12px;
+  color: var(--fg);
+  opacity: .78;
+}
+
+/* =========================================================================
+   CONTENT PAGES — refinements
+   ========================================================================= */
+.post-title { font-family: var(--font-display); }
+.post-body { font-size: 16px; line-height: 1.85; }
+/* Long-form prose keeps a ~66-character measure. The right column on a wide
+   screen runs 834px otherwise, which is ~104 characters — past the point where
+   the eye reliably finds the next line. Shortcodes (pricing grid, galleries,
+   forms) are wrapper elements, so they still span the full column. */
+.post-body > p,
+.post-body > ul,
+.post-body > ol,
+.post-body > blockquote { max-width: 68ch; }
+/* The theme's own gallery tiles predate this scale; they join it here. */
+.contour-gallery .gallery-item { border-radius: var(--radius-lg); }
+
+/* Modern blog list (Coderon influence). */
+.post-list li { padding: 20px 4px; }
+.post-list a { font-size: 20px; }
+.post-list a:hover { background: none; color: var(--accent-ink); }
+.post-list-date { font-family: var(--font-mono); }
+
+/* ---- Responsive ------------------------------------------------------ */
+@media (max-width: 720px) {
+  .hero { padding-left: 24px; padding-right: 24px; }
+  .services, .home-footer { padding-left: 24px; padding-right: 24px; }
+}
+
+/* ---- Phone band ------------------------------------------------------
+   Below 960px the theme turns the sidebar into a 304px-tall band holding the
+   logo, the menu and two decorative measurement labels. At phone widths the
+   axis line runs underneath the menu and the coords label crowds the item
+   numbers, so the band drops both labels and some height; the menu keeps the
+   space. The + frame marks stay, so the map framing still reads. */
+@media (max-width: 600px) {
+  :root { --band-h: 264px; }
+  .sidebar .axis,
+  .sidebar .coords { display: none; }
+  /* On a 264px band the contour linework runs straight through the menu
+     labels. Dim the drawing so the labels keep the contrast, while the
+     linework still textures the empty half of the band. */
+  .sidebar .sidebar-terrain { opacity: .5; }
+  .sidebar .menu { right: calc(var(--frame-pad) + 8px); }
+  .sidebar .menu-list a { font-size: 15px; padding: 7px 10px; }
+  .sidebar .logo-group { left: calc(var(--frame-pad) + 8px); gap: 8px; }
+  .sidebar .site-title { font-size: 8.6cqh; }
+}
+
+/* Very narrow phones: the kicker column squeezes the site title, so it goes. */
+@media (max-width: 420px) {
+  .sidebar .logo-kicker { display: none; }
+  .sidebar .menu-list a { font-size: 14px; gap: 10px; padding: 6px 9px; }
+}
+
+/* =========================================================================
+   BACK TO TOP — mobile/band layout
+   The menu becomes a top band below 960px (or in portrait-shaped windows), so
+   it scrolls out of reach. This fixed pill appears once the reader is past it
+   and returns them to the very top, including the menu. It is display:none on
+   wide screens and invisible until the script adds .is-visible.
+   ========================================================================= */
+.back-to-top { display: none; }
+
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+  .back-to-top {
+    position: fixed;
+    right: 16px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px 0 12px;
+    border: 1px solid rgba(var(--fg-rgb), .32);
+    border-radius: 999px;
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    line-height: 1;
+    text-transform: uppercase;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .back-to-top:hover {
+    background: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
+  }
+  .back-to-top-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  /* Keep the fixed pill clear of the copyright / footer at the page foot.
+     The extra space tracks the iOS home-indicator inset so the pill never
+     crowds the last line on a notched phone. */
+  .copyright {
+    margin-bottom: 76px;
+    margin-bottom: calc(60px + max(16px, env(safe-area-inset-bottom, 0px)));
+  }
+  .home-footer {
+    padding-bottom: 84px;
+    padding-bottom: calc(68px + max(16px, env(safe-area-inset-bottom, 0px)));
+  }
+}
+

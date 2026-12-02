@@ -62,21 +62,12 @@
   }
 
 .contour-gallery .gallery-item {
+    position: relative;
     break-inside: avoid;
     margin-bottom: 1rem;
     border-radius: 0.5rem;
     overflow: hidden;
     
-    /* Animation: Initial hidden state */
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-  }
-
-/* Animation: Final visible state applied via Javascript */
-  .contour-gallery .gallery-item.is-visible {
-    opacity: 1;
-    transform: translateY(0);
   }
 
   .contour-gallery .gallery-item a {
@@ -94,6 +85,34 @@
   .contour-gallery .gallery-item:hover img {
     transform: scale(1.03);
   }
+  .contour-gallery .gallery-item .gallery-shop {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    height: auto;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .contour-gallery .gallery-item .gallery-shop:hover,
+  .contour-gallery .gallery-item .gallery-shop:focus-visible {
+    background: var(--cta-bg, #183B4E);
+    color: var(--cta-fg, #1d1500);
+  }
 </style>
 
 <div class="contour-gallery">
@@ -107,17 +126,23 @@
     {{ $alt := .Name }}
     {{ if .Params.alt }}{{ $alt = .Params.alt }}{{ end }}
     
-    {{ $title := .Title }}
+    {{ $title := $alt }}
+    {{ if and .Title (ne .Title .Name) }}{{ $title = .Title }}{{ end }}
     
     {{ $desc := $alt }}
+    {{ if eq $desc $title }}{{ $desc = "" }}{{ end }}
     {{ if .Params.link }}
-      {{ $desc = printf "%s <br><br><a href='%s' target='_blank' rel='noopener' style='text-decoration: underline; color: #fff;'>Click here for more info</a>" $alt .Params.link }}
+      {{ $desc = printf "%s <br><br><a href='%s' target='_blank' rel='noopener'>Shop this piece →</a>" $alt .Params.link }}
     {{ end }}
     
+    {{ $der := partial "image-derivatives.html" . }}
     <div class="gallery-item">
-      <a href="{{ .RelPermalink }}" class="glightbox" data-title="{{ $title }}" data-description="{{ $desc }}">
-        <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="lazy" />
+      <a href="{{ $der.full.RelPermalink }}" class="glightbox" data-title="{{ $title }}" data-description="{{ $desc }}">
+        <img src="{{ $der.thumb.RelPermalink }}" alt="{{ $alt }}" width="{{ $der.thumb.Width }}" height="{{ $der.thumb.Height }}" loading="lazy" decoding="async" />
       </a>
+      {{ if .Params.link }}
+      <a class="gallery-shop" href="{{ .Params.link }}" target="_blank" rel="noopener" aria-label="Shop {{ $title }} in the online store">Shop <span aria-hidden="true">↗</span></a>
+      {{ end }}
     </div>
   {{ end }}
 </div>
@@ -132,26 +157,3 @@
   </script>
 {{ end }}
 
-<!-- Load Scroll Animation Observer -->
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const observerOptions = {
-      root: null,
-      rootMargin: "0px 0px -50px 0px", // Triggers slightly before the image enters the viewport
-      threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target); // Stops observing once it has faded in
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.gallery-item').forEach(item => {
-      observer.observe(item);
-    });
-  });
-</script>

@@ -1,8 +1,10 @@
 ---
 title: "Photography"
-share: true
-
+build:
+  publishResources: false
+tagline: "Events, products, portraits, cosplay, and street, shot the way you want to be seen."
 ---
-Nyaho! I'm a photographer with experience in events, concert, product, and street photography. I particuarly love shooting live music and other creatives! 
+Live music and other creatives are my favourite things to shoot. Tell me the idea and I'll help you plan a session that fits your budget and how comfortable you are in front of a camera.
 
-{{< gallery >}}
+{{< filter-gallery data="photography" ratio="4 / 5" noun="photos" >}}
+
