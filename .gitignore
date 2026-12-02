@@ -20,6 +20,7 @@ Desktop.ini
 *~
 .vscode/
 .idea/
+/data/skills/
 
 # ---- Node / tooling ----
 node_modules/
@@ -38,3 +39,5 @@ __pycache__/
 .env
 .env.*
 
+
+.venv/
