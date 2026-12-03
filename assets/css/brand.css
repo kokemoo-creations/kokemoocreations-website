@@ -296,6 +296,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero-lead--intro {
   margin-top: 0;
   margin-bottom: clamp(14px, 2.2vh, 22px);
+  max-width: 56ch;   /* a touch wider than .hero-lead so the intro line breathes */
 }
 .hero-cta {
   margin-top: clamp(28px, 4vh, 44px);

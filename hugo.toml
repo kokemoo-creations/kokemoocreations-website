@@ -26,7 +26,7 @@ theme = "contour"
 
   # Home page hero copy. taglineIntro is the static lead line above the headline,
   # taglines cross-fade in every taglineInterval ms, taglineLead sits below.
-  taglineIntro = "I'm Koki, a queer, multidisciplinary creative."
+  taglineIntro = "Nyaho! I'm Koki, a queer, multidisciplinary creative! ₊˚⊹♡ 𐂂 ♡⊹˚₊ "
   taglines = [
     "I make photos, art, costumes, and merch.",
     "Event photos, portraits, product shots.",
@@ -36,7 +36,7 @@ theme = "contour"
     #"Kimono-based fashion and accessories.",
   ]
   taglineInterval = 2400
-  taglineLead = "Accessible design is my priority, not an afterthought."
+  taglineLead = "Accessible design in everything I do."
   keywords = ["photography", "cosplay commissions", "stickers", "patches", "prints", "illustration", "queer artist", "accessibility", "multidisciplinary creative", "event photography", "product photography"]
 
 [markup]
