@@ -15,6 +15,24 @@
 #   location: Example City, US
 #
 # Leave the list empty while nothing is booked.
+- title: Queer Comforts Market
+  date: 2026-12-05
+  link: https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/334198598_760915888938694_8365207776718184598_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=GEZ36xPGnkOJDLQCAJZgn-MmMBd0bkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Rr0pqR09t4IQ7kNvwEoYasG&_nc_oc=Adr-xsmTekCI4L-Ys5Ojq821EJWgdwCWzGfnJNCCvIJxN75dRFpmPIrwkpqPcjMhOyE&_nc_zt=24&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVEuohrbGqaiRIkxOH9zg1BW0Xy8fTI6ABE8t86xPPkVg&oe=6B17F08F
+  image: 
+  location: Cross & Crows Bookstore, Vancouver, BC, Canada
+
+- title: ETCETERA!! WYLD WARES MARKET - After Dark Dealers Den (18+)
+  date: 2026-12-12
+  link: https://etc-ad.carrd.co/#market
+  image: https://etc-ad.carrd.co/assets/images/image01.png?v=e3cb9a56
+  location: 345 W Broadway, Vancouver, BC, Canada
+
+- title: ETCETERA!! Winter Solstice Market
+  date: 2026-12-13
+  link: https://etceteraqueers.carrd.co/#events
+  image: https://etceteraqueers.carrd.co/assets/images/image07.jpg?v=b8c77cf7
+  location: 345 W Broadway, Vancouver, BC, Canada
+
 - title: VancouFur 2027
   date: 2027-03-04
   link: https://vancoufur.org/
